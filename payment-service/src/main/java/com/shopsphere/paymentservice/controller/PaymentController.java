@@ -1,10 +1,12 @@
 package com.shopsphere.paymentservice.controller;
 
+import com.shopsphere.paymentservice.dto.request.RazorpayPaymentVerificationRequest;
 import com.shopsphere.paymentservice.dto.response.ApiResponse;
 import com.shopsphere.paymentservice.dto.response.PaymentResponse;
 import com.shopsphere.paymentservice.dto.response.RazorpayOrderResponse;
 import com.shopsphere.paymentservice.service.PaymentService;
 import com.shopsphere.paymentservice.service.RazorpayOrderService;
+import com.shopsphere.paymentservice.service.RazorpayPaymentVerificationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +19,7 @@ public class PaymentController {
 
     private final PaymentService paymentService;
     private final RazorpayOrderService razorpayOrderService;
+    private final RazorpayPaymentVerificationService razorpayPaymentVerificationService;
 
     @GetMapping("/{paymentId}")
     public ResponseEntity<ApiResponse<PaymentResponse>> getPaymentById(
@@ -67,5 +70,21 @@ public class PaymentController {
                         "Razorpay order created successfully",
                         response
                 ));
+    }
+
+    @PostMapping("/{paymentId}/verify")
+    public ResponseEntity<ApiResponse<PaymentResponse>> verifyPayment(
+            @PathVariable Long paymentId,
+            @RequestBody RazorpayPaymentVerificationRequest request
+            ) {
+
+        PaymentResponse response = razorpayPaymentVerificationService.verifyPayment(paymentId,request);
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Payment verified successfully",
+                        response
+                )
+        );
     }
 }
