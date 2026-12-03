@@ -33,6 +33,9 @@ public class Order extends BaseEntity {
     @Column(name = "payment_method", length = 30)
     private String paymentMethod;
 
+    @Column(length = 30)
+    private String actualPaymentMethod;
+
     @Enumerated(EnumType.STRING)
     @Column
     private SagaStatus sagaStatus;

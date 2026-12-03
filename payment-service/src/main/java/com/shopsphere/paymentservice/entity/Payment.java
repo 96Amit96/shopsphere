@@ -34,6 +34,10 @@ public class Payment {
     @Column(nullable = false)
     private PaymentMethod paymentMethod;
 
+    @Enumerated(EnumType.STRING)
+    @Column(length = 30)
+    private PaymentMethod actualPaymentMethod;
+
     @Column(unique = true)
     private String razorpayPaymentId;
 

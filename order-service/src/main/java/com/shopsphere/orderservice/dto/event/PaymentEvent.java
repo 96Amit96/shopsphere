@@ -13,6 +13,7 @@ public record PaymentEvent(
         Long userId,
         BigDecimal amount,
         PaymentStatus paymentStatus,
-        String transactionId
+        String transactionId,
+        String actualPaymentMethod
 ) {
 }

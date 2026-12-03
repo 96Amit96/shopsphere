@@ -335,6 +335,7 @@ public class OrderServiceImpl implements OrderService {
 
         // Record payment success, but don't confirm the order yet.
         order.setPaymentStatus(PaymentStatus.SUCCESS);
+        order.setActualPaymentMethod(event.actualPaymentMethod());
         order.setSagaStatus(SagaStatus.PAYMENT_SUCCESS);
 
         Order savedOrder = orderRepository.save(order);
@@ -451,6 +452,7 @@ public class OrderServiceImpl implements OrderService {
                 order.getOrderStatus(),
                 order.getPaymentStatus(),
                 order.getPaymentMethod(),
+                order.getActualPaymentMethod(),
                 order.getSagaStatus(),
                 order.getTotalAmount(),
                 items,

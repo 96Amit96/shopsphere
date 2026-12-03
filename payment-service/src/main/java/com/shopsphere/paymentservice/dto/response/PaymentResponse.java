@@ -13,6 +13,7 @@ public record PaymentResponse(
         Long userId,
         BigDecimal amount,
         PaymentMethod paymentMethod,
+        PaymentMethod actualPaymentMethod,
         PaymentStatus paymentStatus,
         String transactionId,
         String razorpayOrderId,

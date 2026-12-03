@@ -47,6 +47,11 @@ eureka:
     register-with-eureka: true
     fetch-registry: true
 
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    instance-id: ${spring.application.name}:${server.port}
+
 management:
   endpoints:
     web:
@@ -59,5 +64,5 @@ jwt:
   refresh-expiration: 604800000   # 7 days
 
 razorpay:
-  key-id: ${RAZORPAY_KEY_ID}
-  key-secret: ${RAZORPAY_KEY_SECRET}
+  key-id: rzp_test_U4PcGdKZjZ0T6s
+  key-secret: ZkBNfx5Otn7plE9MIx0TTfSz

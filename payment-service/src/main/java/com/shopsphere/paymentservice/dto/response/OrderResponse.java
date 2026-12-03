@@ -13,6 +13,7 @@ public record OrderResponse(
         OrderStatus orderStatus,
         PaymentStatus paymentStatus,
         String paymentMethod,
+        String actualPaymentMethod,
         BigDecimal totalAmount,
         List<OrderItemResponse> items,
         LocalDateTime createdAt,

@@ -105,12 +105,13 @@ public class RazorpayPaymentVerificationServiceImpl
             );
         }
 
-        // 5. Fetch payment details directly from Razorpay.
-        verifyRazorpayPayment(request, payment);
+        // 5. Fetch and validate payment details directly from Razorpay.
+        PaymentMethod actualPaymentMethod =
+                verifyRazorpayPayment(request, payment);
 
-        // 6. Update the ShopSphere payment.
-        /*PaymentMethod actualPaymentMethod =
-                verifyRazorpayPayment(request, payment);*/
+        log.info("Actual razorpay details {}", actualPaymentMethod.name());
+        // 6. Update the ShopSphere payment only after successful verification.
+        payment.setActualPaymentMethod(actualPaymentMethod);
         payment.setRazorpayPaymentId(request.razorpayPaymentId());
         payment.setPaymentStatus(PaymentStatus.SUCCESS);
 
@@ -124,7 +125,8 @@ public class RazorpayPaymentVerificationServiceImpl
                 savedPayment.getUserId(),
                 savedPayment.getAmount(),
                 PaymentStatus.SUCCESS,
-                savedPayment.getTransactionId()
+                savedPayment.getTransactionId(),
+                actualPaymentMethod.name()
         );
 
         savePaymentSuccessEvent(savedPayment, paymentEvent);
@@ -154,7 +156,7 @@ public class RazorpayPaymentVerificationServiceImpl
     }
 
 
-    private void verifyRazorpayPayment(
+    private PaymentMethod verifyRazorpayPayment(
             RazorpayPaymentVerificationRequest request,
             Payment payment
     ) {
@@ -172,7 +174,7 @@ public class RazorpayPaymentVerificationServiceImpl
             Object currencyValue = razorpayPayment.get("currency");
             Object statusValue = razorpayPayment.get("status");
             Object capturedValue = razorpayPayment.get("captured");
-           // Object methodValue = razorpayPayment.get("method");
+            Object methodValue = razorpayPayment.get("method");
 
             String razorpayOrderId =
                     orderIdValue == null ? null : orderIdValue.toString();
@@ -206,9 +208,9 @@ public class RazorpayPaymentVerificationServiceImpl
                     capturedValue == null ? null : capturedValue.toString()
             );
 
-           /* razorpayMethod = methodValue == null
+            razorpayMethod = methodValue == null
                     ? null
-                    : methodValue.toString();*/
+                    : methodValue.toString();
 
             // Convert order amount from rupees to paise
             long expectedAmountInPaise = payment.getAmount()
@@ -258,7 +260,7 @@ public class RazorpayPaymentVerificationServiceImpl
                     ex
             );
         }
-       // return mapPaymentMethod(razorpayMethod);
+        return mapPaymentMethod(razorpayMethod);
     }
 
     private PaymentMethod mapPaymentMethod(String razorpayMethod) {
